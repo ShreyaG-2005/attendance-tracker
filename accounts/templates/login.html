@@ -1,0 +1,97 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background-color:  #0FA4AF;
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        form input[type="text"],
+        form input[type="password"],
+        form input[type="email"] {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        form button {
+            background-color: #0FA4AF;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        form button:hover {
+            background-color: #65c7d0;
+        }
+
+        .signup-links {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .signup-links a {
+            color: #737dc4;
+            text-decoration: none;
+        }
+
+        .signup-links a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Login</h1>
+
+    <div class="login-container">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }} <!-- This renders the login form fields (username, password) -->
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="signup-links">
+            <p>Don't have an account? <a href="{% url 'teacher_signup' %}">Sign Up as Teacher</a> or<br> <a href="{% url 'student_signup' %}">Sign Up as Student</a></p>
+        </div>
+    </div>
+</body>
+</html>

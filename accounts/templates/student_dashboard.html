@@ -1,0 +1,82 @@
+<!-- student_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .dashboard-content {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        p {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .attendance {
+            font-size: 20px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .logout-form {
+            margin-top: 30px;
+        }
+
+        .logout-form button {
+            background-color: #e53935;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .logout-form button:hover {
+            background-color: #c62828;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Student Dashboard</h1>
+    <div class="dashboard-content">
+        <p>Welcome, {{ student.user.first_name }}!</p>
+        <p>Your Attendance: <span class="attendance">{{ student.attendances }}%</span></p>
+    </div>
+
+    <!-- Logout Form -->
+    <div class="logout-form">
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</body>
+</html>

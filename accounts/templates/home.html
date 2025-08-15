@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - School Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #c0d6e4); /* Soft gradient */
+            color: #2c3e50; /* Dark blue text */
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            transition: background 0.5s ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Merriweather', serif;
+            background-color: #34495e; /* Dark Blue */
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 60px;
+            font-size: 42px;
+            font-weight: 700;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            color: #555;
+        }
+
+        a {
+            display: block;
+            font-size: 18px;
+            color: #ffffff;
+            background-color: #16a085; /* Soft Teal */
+            text-decoration: none;
+            padding: 18px;
+            margin: 20px 0;
+            border: 2px solid #16a085;
+            border-radius: 10px;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        a:hover {
+            background-color: #f39c12; /* Golden Yellow */
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        a:active {
+            background-color: #e67e22; /* Darker Golden Yellow */
+            transform: translateY(0);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background-color: #34495e; /* Dark Blue */
+            color: white;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 80px;
+            box-shadow: 0 -6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        footer a {
+            color: #f39c12; /* Golden Yellow */
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ecf0f1;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 600px) {
+            h1 {
+                font-size: 34px;
+                padding: 20px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            a {
+                width: 260px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1> Attendance Management System</h1>
+    <p>Select your role:</p>
+    <a href="{% url 'teacher_login' %}">Teacher Login</a>
+    <a href="{% url 'student_login' %}">Student Login</a>
+    <a href="{% url 'teacher_signup' %}">Teacher Sign Up</a>
+    <a href="{% url 'student_signup' %}">Student Sign Up</a>
+    <a href="{% url 'admin_login' %}">Admin Dashboard</a>
+
+    
+</body>
+</html>
